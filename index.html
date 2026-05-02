@@ -1,0 +1,1032 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #E24B4A;
+  --red-light: #FEF2F2;
+  --dark: #1a1a1a;
+  --mid: #555;
+  --light: #888;
+  --bg: #F7F6F2;
+  --white: #ffffff;
+  --border: #E8E8E4;
+}
+
+body {
+  background: #EEECEA;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ── COVER ── */
+.cover {
+  width: 100%;
+  background: #1A1816;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 60px 40px;
+}
+
+.cover-noise {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.cover-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(226,75,74,0.18) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cover-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(226,75,74,0.15);
+  border: 1px solid rgba(226,75,74,0.3);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #E87877;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.cover-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #E24B4A;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: #E87877;
+}
+
+.cover-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  font-weight: 300;
+  letter-spacing: 0.2px;
+  position: relative;
+  max-width: 420px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  position: relative;
+}
+.cover-meta-item {
+  text-align: center;
+}
+.cover-meta-item .val {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+}
+.cover-meta-item .key {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+.cover-meta-sep {
+  width: 1px;
+  background: rgba(255,255,255,0.1);
+  align-self: stretch;
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 48px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+
+.section-text {
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.75;
+  max-width: 640px;
+  font-weight: 300;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── PROBLEM CARDS ── */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.prob-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.prob-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #EEECEA;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.prob-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.prob-text {
+  font-size: 12px;
+  color: var(--light);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ── DASHBOARD MOCKUP ── */
+.mockup-wrap {
+  background: #1A1816;
+  border-radius: 20px;
+  padding: 40px 40px 0;
+  margin-top: 32px;
+  overflow: hidden;
+  position: relative;
+}
+
+.mockup-glow {
+  position: absolute;
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(226,75,74,0.12) 0%, transparent 70%);
+  top: 0; left: 50%; transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.browser-bar {
+  background: #2A2825;
+  border-radius: 10px 10px 0 0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.browser-dots { display: flex; gap: 5px; }
+.bdot { width: 10px; height: 10px; border-radius: 50%; }
+.bdot.r { background: #E24B4A; }
+.bdot.y { background: #F5A623; }
+.bdot.g { background: #27AE60; }
+.browser-bar-url {
+  flex: 1;
+  background: #1A1816;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dash-preview {
+  background: #F7F6F2;
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  height: 340px;
+}
+
+.dp-sidebar {
+  width: 140px;
+  min-width: 140px;
+  background: #fff;
+  border-right: 1px solid #EBEBEB;
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dp-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 16px;
+}
+.dp-logo-mark {
+  width: 22px; height: 22px;
+  background: #E24B4A;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: #fff;
+  font-weight: 700;
+}
+.dp-logo-text { font-size: 11px; font-weight: 600; color: #1a1a1a; }
+
+.dp-nav { display: flex; flex-direction: column; gap: 1px; }
+.dp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  font-size: 10px;
+  color: #888;
+  position: relative;
+}
+.dp-nav-item.active {
+  background: #FEF2F2;
+  color: #B91C1C;
+  font-weight: 500;
+}
+.dp-nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: #E24B4A;
+  border-radius: 0 2px 2px 0;
+}
+.dp-nav-icon { width: 11px; height: 11px; opacity: 0.7; }
+
+.dp-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.dp-header {
+  background: #fff;
+  border-bottom: 1px solid #EBEBEB;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+.dp-header-left { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.dp-period { background: #F3F3F0; border-radius: 4px; padding: 3px 7px; color: #666; font-weight: 400; }
+.dp-header-btns { display: flex; gap: 5px; }
+.dp-btn { padding: 4px 8px; border-radius: 4px; font-size: 9px; font-weight: 500; }
+.dp-btn.sec { background: #fff; border: 1px solid #DDD; color: #333; }
+.dp-btn.pri { background: #E24B4A; color: #fff; border: none; }
+
+.dp-content { flex: 1; padding: 10px 14px; display: grid; grid-template-columns: 120px 1fr; gap: 10px; overflow: hidden; }
+
+.dp-product { background: #fff; border: 1px solid #EBEBEB; border-radius: 8px; padding: 10px; }
+.dp-product-img { width: 100%; height: 52px; background: #F3F3F0; border-radius: 5px; margin-bottom: 7px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.dp-product-art { font-size: 8px; color: #999; margin-bottom: 2px; }
+.dp-product-name { font-size: 9px; font-weight: 500; color: #1a1a1a; line-height: 1.3; margin-bottom: 6px; }
+.dp-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.dp-metric { background: #F7F7F5; border-radius: 4px; padding: 5px; }
+.dp-metric-l { font-size: 7px; color: #999; text-transform: uppercase; letter-spacing: 0.3px; }
+.dp-metric-v { font-size: 11px; font-weight: 600; }
+.green { color: #15803D; }
+.red { color: #B91C1C; }
+.amber { color: #92400E; }
+
+.dp-chart-area { background: #fff; border: 1px solid #EBEBEB; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.dp-tabs { display: flex; gap: 3px; }
+.dp-tab { padding: 3px 8px; border-radius: 4px; font-size: 8px; font-weight: 500; }
+.dp-tab.active { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+.dp-tab.def { color: #888; border: 1px solid transparent; }
+.dp-legend { display: flex; gap: 10px; }
+.dp-leg-item { display: flex; align-items: center; gap: 3px; font-size: 8px; color: #888; }
+.dp-leg-dot { width: 7px; height: 7px; border-radius: 1px; }
+.dp-chart-svg { flex: 1; min-height: 0; }
+
+/* ── FEATURES GRID ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.feat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.feat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), transparent);
+}
+
+.feat-icon {
+  width: 36px; height: 36px;
+  background: #FEF2F2;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.feat-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.feat-text {
+  font-size: 12px;
+  color: var(--light);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── COMPONENT SHOWCASE ── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.comp-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comp-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--light);
+  font-weight: 500;
+}
+
+.comp-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* badges */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.badge.peak { background: #DCFCE7; color: #15803D; }
+.badge.growth { background: #DBEAFE; color: #1D4ED8; }
+.badge.decline { background: #FEE2E2; color: #B91C1C; }
+
+/* heat cells */
+.heat { display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.heat.low { background: #FEE2E2; color: #B91C1C; }
+.heat.mid { background: #FEF3C7; color: #92400E; }
+.heat.high { background: #DCFCE7; color: #15803D; }
+
+/* buttons */
+.ui-btn { padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 500; border: none; cursor: default; font-family: 'DM Sans', sans-serif; }
+.ui-btn.pri { background: #E24B4A; color: #fff; }
+.ui-btn.sec { background: #fff; color: #333; border: 1px solid #DDD; }
+
+/* segmented */
+.seg-ctrl { display: flex; gap: 3px; background: #F0F0EE; padding: 4px; border-radius: 9px; }
+.seg-item { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 500; cursor: default; }
+.seg-item.active { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+.seg-item.def { color: #888; }
+
+/* zoom */
+.zoom-pill-sm { display: inline-flex; align-items: center; gap: 4px; background: #EFEFED; border-radius: 8px; padding: 4px 5px; }
+.zoom-pill-sm .zbtn { width: 26px; height: 26px; border-radius: 5px; background: transparent; border: none; color: #666; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: default; }
+.zoom-pill-sm .zsep { width: 1px; height: 14px; background: #D8D8D4; }
+.zoom-pill-sm .zval { font-size: 12px; font-weight: 500; color: #333; min-width: 38px; text-align: center; }
+
+/* ── SCROLL COMP ── */
+.scroll-demo { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sc-arrow { width: 22px; height: 22px; border-radius: 5px; border: 1px solid #E5E5E0; background: #FAFAF8; display: flex; align-items: center; justify-content: center; color: #888; flex-shrink: 0; cursor: default; }
+.sc-track { flex: 1; height: 5px; background: #F0F0EE; border-radius: 99px; position: relative; }
+.sc-thumb { position: absolute; height: 5px; width: 40%; background: #C8C8C2; border-radius: 99px; left: 0; }
+.sc-info { font-size: 9px; color: #bbb; white-space: nowrap; flex-shrink: 0; }
+
+/* ── COLOR PALETTE ── */
+.palette-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.pal-item { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.pal-swatch { width: 52px; height: 52px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.07); }
+.pal-name { font-size: 9px; color: var(--light); text-align: center; }
+.pal-hex { font-size: 9px; color: var(--dark); font-weight: 500; text-align: center; }
+
+/* ── TYPOGRAPHY ── */
+.type-rows { margin-top: 28px; display: flex; flex-direction: column; gap: 0; background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.type-row { display: flex; align-items: center; padding: 14px 20px; border-bottom: 1px solid #F3F3F0; gap: 20px; }
+.type-row:last-child { border-bottom: none; }
+.type-meta { width: 140px; flex-shrink: 0; }
+.type-meta-name { font-size: 11px; font-weight: 500; color: var(--dark); }
+.type-meta-spec { font-size: 10px; color: var(--light); margin-top: 2px; }
+.type-sample { flex: 1; color: var(--dark); }
+
+/* ── RESULT ── */
+.result-wrap {
+  background: linear-gradient(135deg, #1A1816 0%, #2A2320 100%);
+  border-radius: 20px;
+  padding: 48px 40px;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.result-wrap::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(226,75,74,0.1) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+.result-item { position: relative; }
+.result-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.result-num span { color: #E87877; }
+.result-title { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+/* ── FOOTER ── */
+.case-footer {
+  background: #1A1816;
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+}
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+.footer-role { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 3px; font-weight: 300; }
+.footer-tags { display: flex; gap: 8px; }
+.footer-tag {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.5);
+}
+
+/* animations */
+.fade-in { animation: fadeIn 0.6s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     COVER
+═══════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-glow"></div>
+
+  <div class="cover-tag">
+    <div class="cover-dot"></div>
+    UI/UX Design · SaaS Dashboard
+  </div>
+
+  <h1 class="cover-title">
+    MarketPro —<br><em>аналитика</em> для<br>маркетплейсов
+  </h1>
+
+  <p class="cover-sub">
+    Дашборд для селлеров на Wildberries и Ozon. Годовое планирование, прогноз продаж и управление остатками в одном интерфейсе.
+  </p>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="val">Мария Савельева</div>
+      <div class="key">Дизайнер</div>
+    </div>
+    <div class="cover-meta-sep"></div>
+    <div class="cover-meta-item">
+      <div class="val">UI/UX</div>
+      <div class="key">Роль</div>
+    </div>
+    <div class="cover-meta-sep"></div>
+    <div class="cover-meta-item">
+      <div class="val">2025</div>
+      <div class="key">Год</div>
+    </div>
+    <div class="cover-meta-sep"></div>
+    <div class="cover-meta-item">
+      <div class="val">Figma</div>
+      <div class="key">Инструмент</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     OVERVIEW
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Обзор проекта</div>
+  <h2 class="section-title">Что это и зачем</h2>
+  <p class="section-text">
+    MarketPro — веб-сервис для аналитики и планирования для продавцов на маркетплейсах. Продукт решает задачу годового планирования: селлер загружает данные, получает прогноз заказов и остатков, видит тепловую карту сезонности и принимает решения о поставках и рекламе.
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     PROBLEM
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Проблематика</div>
+  <h2 class="section-title">Что не работало раньше</h2>
+
+  <div class="cards-row">
+    <div class="prob-card">
+      <div class="prob-num">01</div>
+      <div class="prob-title">Данные разбросаны</div>
+      <div class="prob-text">Продавцы держат аналитику в Excel, Google Sheets и кабинетах WB/Ozon одновременно. Свести всё вместе — часы работы вручную.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">02</div>
+      <div class="prob-title">Нет прогноза</div>
+      <div class="prob-text">Без понимания сезонных пиков и спадов склад либо пустеет в горячий период, либо замораживает деньги в невостребованном товаре.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">03</div>
+      <div class="prob-title">Сложный интерфейс</div>
+      <div class="prob-text">Существующие инструменты перегружены функциями. Новому пользователю нужны дни чтобы разобраться в базовой аналитике.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     DASHBOARD MOCKUP
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Интерфейс</div>
+  <h2 class="section-title">Экран «План года»</h2>
+  <p class="section-text">Главный рабочий экран — карточка товара, прогнозный график и таблица данных по месяцам с тепловой картой сезонности.</p>
+
+  <div class="mockup-wrap">
+    <div class="mockup-glow"></div>
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="bdot r"></div>
+        <div class="bdot y"></div>
+        <div class="bdot g"></div>
+      </div>
+      <div class="browser-bar-url">marketpro.app / dashboard / plan</div>
+    </div>
+    <div class="dash-preview">
+      <div class="dp-sidebar">
+        <div class="dp-logo">
+          <div class="dp-logo-mark">М</div>
+          <div class="dp-logo-text">MarketPro</div>
+        </div>
+        <div class="dp-nav">
+          <div class="dp-nav-item">
+            <svg class="dp-nav-icon" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="1" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="7" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="7" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+            Главная
+          </div>
+          <div class="dp-nav-item active">
+            <svg class="dp-nav-icon" viewBox="0 0 12 12" fill="none"><path d="M1 10V5l5-3 5 3v5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><rect x="3.5" y="6.5" width="2" height="3.5" rx="0.4" fill="currentColor" opacity="0.5"/><rect x="6.5" y="5" width="2" height="5" rx="0.4" fill="currentColor"/></svg>
+            План года
+          </div>
+          <div class="dp-nav-item">
+            <svg class="dp-nav-icon" viewBox="0 0 12 12" fill="none"><path d="M1 10L3.5 6l2.5 2.5L8 4l3 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Дашборд
+          </div>
+        </div>
+        <div style="flex:1;"></div>
+        <div style="padding:0 10px 8px;">
+          <div style="background:#F3F3F0;border-radius:6px;padding:7px 8px;">
+            <div style="font-size:7px;color:#999;margin-bottom:2px;">Следующая поставка</div>
+            <div style="font-size:9px;font-weight:600;color:#1a1a1a;">через 12 дней</div>
+            <div style="font-size:7px;color:#B91C1C;margin-top:2px;">⚠ Остатки низкие</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dp-main">
+        <div class="dp-header">
+          <div class="dp-header-left">
+            План года
+            <div class="dp-period">01.08.24 — 02.08.25</div>
+          </div>
+          <div class="dp-header-btns">
+            <div class="dp-btn sec">↓ Загрузить</div>
+            <div class="dp-btn pri">+ Расчёт</div>
+          </div>
+        </div>
+        <div class="dp-content">
+          <div>
+            <div class="dp-product">
+              <div class="dp-product-img">👟</div>
+              <div class="dp-product-art">WB · 187234651</div>
+              <div class="dp-product-name">Кроссовки мужские летние Run X Pro</div>
+              <div class="dp-metrics">
+                <div class="dp-metric"><div class="dp-metric-l">Рост</div><div class="dp-metric-v green" style="font-size:12px;">+18%</div></div>
+                <div class="dp-metric"><div class="dp-metric-l">ROI</div><div class="dp-metric-v" style="font-size:12px;">142%</div></div>
+                <div class="dp-metric"><div class="dp-metric-l">Маржа</div><div class="dp-metric-v" style="font-size:12px;">31%</div></div>
+                <div class="dp-metric"><div class="dp-metric-l">Возвр.</div><div class="dp-metric-v red" style="font-size:12px;">4.2%</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dp-chart-area">
+            <div class="dp-tabs">
+              <div class="dp-tab active">Прогноз продаж</div>
+              <div class="dp-tab def">Прибыль</div>
+              <div class="dp-tab def">Заказы</div>
+              <div class="dp-tab def">Остатки</div>
+              <div class="dp-tab def">Касса</div>
+            </div>
+            <div class="dp-legend">
+              <div class="dp-leg-item"><div class="dp-leg-dot" style="background:#16A34A;"></div>Прогноз заказов</div>
+              <div class="dp-leg-item"><div class="dp-leg-dot" style="background:#2563EB;"></div>Прогноз остатков</div>
+            </div>
+            <div class="dp-chart-svg">
+              <svg width="100%" height="100%" viewBox="0 0 500 140" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16A34A" stop-opacity="0.15"/><stop offset="100%" stop-color="#16A34A" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.1"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient>
+                </defs>
+                <!-- grid -->
+                <line x1="0" y1="35" x2="500" y2="35" stroke="#F0F0EE" stroke-width="1"/>
+                <line x1="0" y1="70" x2="500" y2="70" stroke="#F0F0EE" stroke-width="1"/>
+                <line x1="0" y1="105" x2="500" y2="105" stroke="#F0F0EE" stroke-width="1"/>
+                <!-- green fill -->
+                <path d="M0,110 C20,108 40,100 80,88 C120,76 140,60 180,52 C220,44 260,56 300,48 C340,40 380,28 420,20 C450,14 480,10 500,8 L500,140 L0,140 Z" fill="url(#gG)"/>
+                <!-- green line -->
+                <path d="M0,110 C20,108 40,100 80,88 C120,76 140,60 180,52 C220,44 260,56 300,48 C340,40 380,28 420,20 C450,14 480,10 500,8" stroke="#16A34A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <!-- blue fill -->
+                <path d="M0,30 C30,32 60,36 100,44 C140,52 180,66 220,78 C260,90 280,88 320,80 C360,72 400,60 440,68 C460,72 480,78 500,82 L500,140 L0,140 Z" fill="url(#gB)"/>
+                <!-- blue dashed -->
+                <path d="M0,30 C30,32 60,36 100,44 C140,52 180,66 220,78 C260,90 280,88 320,80 C360,72 400,60 440,68 C460,72 480,78 500,82" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5,3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     FEATURES
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Решения</div>
+  <h2 class="section-title">Ключевые дизайн-решения</h2>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Тепловая карта сезонности</div>
+      <div class="feat-text">Продажи, прибыль и ROI в таблице окрашены по трёхуровневой тепловой шкале. Пики и спады считываются за секунду без анализа цифр.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔍</div>
+      <div class="feat-title">Зум-контроль графика</div>
+      <div class="feat-text">Плашка масштаба позволяет приблизить любой период — от 50% до 200%. Детализация без потери контекста всего года.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">↔️</div>
+      <div class="feat-title">Кастомный скроллбар</div>
+      <div class="feat-text">Таблица с 13 колонками — нативный скролл скрыт, вместо него управляемый ползунок со счётчиком видимых колонок.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Предупреждение о поставке</div>
+      <div class="feat-text">Блок в сайдбаре динамически показывает дни до следующей поставки и сигнализирует о критически низких остатках.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     COMPONENTS
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Компоненты</div>
+  <h2 class="section-title">UI Kit</h2>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-label">Season Badge</div>
+      <div class="comp-preview">
+        <span class="badge peak">Пик</span>
+        <span class="badge growth">Рост</span>
+        <span class="badge decline">Спад</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-label">Heat Cell</div>
+      <div class="comp-preview">
+        <span class="heat high">1 840к ₽</span>
+        <span class="heat mid">1 260к ₽</span>
+        <span class="heat low">760к ₽</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-label">Button</div>
+      <div class="comp-preview">
+        <button class="ui-btn pri">+ Расчёт</button>
+        <button class="ui-btn sec">↓ Загрузить</button>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-label">Segmented Control</div>
+      <div class="comp-preview">
+        <div class="seg-ctrl">
+          <div class="seg-item active">Прогноз</div>
+          <div class="seg-item def">Прибыль</div>
+          <div class="seg-item def">Заказы</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-label">Zoom Control</div>
+      <div class="comp-preview">
+        <div class="zoom-pill-sm">
+          <div class="zbtn">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 6h4M9.5 9.5l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="zsep"></div>
+          <div class="zval">100%</div>
+          <div class="zsep"></div>
+          <div class="zbtn">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 6h4M6 4v4M9.5 9.5l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-label">Scroll Bar</div>
+      <div class="comp-preview" style="width:100%;">
+        <div class="scroll-demo">
+          <div class="sc-arrow">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M5 2L3 4 5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="sc-track"><div class="sc-thumb"></div></div>
+          <div class="sc-arrow">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M3 2L5 4 3 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="sc-info">1–5 из 13</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     COLOR PALETTE
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Визуальный язык</div>
+  <h2 class="section-title">Цветовая палитра</h2>
+
+  <div class="palette-row">
+    <div class="pal-item"><div class="pal-swatch" style="background:#E24B4A;"></div><div class="pal-name">Brand Primary</div><div class="pal-hex">#E24B4A</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#FEF2F2;border-color:#FECACA;"></div><div class="pal-name">Brand Light</div><div class="pal-hex">#FEF2F2</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#1A1A1A;"></div><div class="pal-name">Text Primary</div><div class="pal-hex">#1A1A1A</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#888888;"></div><div class="pal-name">Text Secondary</div><div class="pal-hex">#888888</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#F7F7F5;border-color:#EBEBEB;"></div><div class="pal-name">Surface Page</div><div class="pal-hex">#F7F7F5</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#16A34A;"></div><div class="pal-name">Chart Green</div><div class="pal-hex">#16A34A</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#2563EB;"></div><div class="pal-name">Chart Blue</div><div class="pal-hex">#2563EB</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#DCFCE7;border-color:#BBF7D0;"></div><div class="pal-name">Status Success</div><div class="pal-hex">#DCFCE7</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#FEF3C7;border-color:#FDE68A;"></div><div class="pal-name">Status Warning</div><div class="pal-hex">#FEF3C7</div></div>
+    <div class="pal-item"><div class="pal-swatch" style="background:#FEE2E2;border-color:#FECACA;"></div><div class="pal-name">Status Error</div><div class="pal-hex">#FEE2E2</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     TYPOGRAPHY
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Типографика</div>
+  <h2 class="section-title">Текстовые стили</h2>
+
+  <div class="type-rows">
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Heading / L</div><div class="type-meta-spec">16px · Semi Bold</div></div>
+      <div class="type-sample" style="font-size:16px;font-weight:600;">Данные по месяцам · 2025</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Heading / M</div><div class="type-meta-spec">14px · Semi Bold</div></div>
+      <div class="type-sample" style="font-size:14px;font-weight:600;">MarketPro</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Body / M</div><div class="type-meta-spec">13px · Regular</div></div>
+      <div class="type-sample" style="font-size:13px;font-weight:400;">Кроссовки мужские летние Run X Pro</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Numeric / Bold</div><div class="type-meta-spec">17px · Semi Bold · Tabular</div></div>
+      <div class="type-sample" style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;">142% &nbsp; 1 840к ₽</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Label / XS</div><div class="type-meta-spec">10px · Semi Bold · Uppercase</div></div>
+      <div class="type-sample" style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;color:#888;">ЗАКАЗЫ, ШТ &nbsp;·&nbsp; ВЫКУП, % &nbsp;·&nbsp; ОСТАТОК</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     GRID
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Сетка</div>
+  <h2 class="section-title">Модульная сетка 1440px</h2>
+  <p class="section-text">12 колонок на контентной зоне 1240px. Сайдбар 200px вынесен отдельно. Базовая единица — 8px.</p>
+
+  <div style="margin-top:24px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;gap:32px;flex-wrap:wrap;">
+    <div>
+      <div style="font-size:11px;color:var(--light);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;font-weight:500;">Columns</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;">
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Count</span><span style="font-weight:500;">12</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Type</span><span style="font-weight:500;">Stretch</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Gutter</span><span style="font-weight:500;">24px</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Margin</span><span style="font-weight:500;">24px</span></div>
+      </div>
+    </div>
+    <div style="width:1px;background:var(--border);"></div>
+    <div>
+      <div style="font-size:11px;color:var(--light);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;font-weight:500;">Rows</div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;">
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Count</span><span style="font-weight:500;">Auto</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Type</span><span style="font-weight:500;">Top</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Height</span><span style="font-weight:500;">8px</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Gutter</span><span style="font-weight:500;">0</span></div>
+        <div style="display:flex;gap:12px;"><span style="color:#888;width:80px;">Offset</span><span style="font-weight:500;">0</span></div>
+      </div>
+    </div>
+    <div style="width:1px;background:var(--border);"></div>
+    <div>
+      <div style="font-size:11px;color:var(--light);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;font-weight:500;">Base unit</div>
+      <div style="display:flex;gap:6px;align-items:flex-end;">
+        <div style="width:8px;height:8px;background:#E24B4A;border-radius:2px;"></div>
+        <div style="width:16px;height:16px;background:#FEF2F2;border:1px solid #FECACA;border-radius:2px;"></div>
+        <div style="width:24px;height:24px;background:#FEF2F2;border:1px solid #FECACA;border-radius:2px;"></div>
+        <div style="width:32px;height:32px;background:#FEF2F2;border:1px solid #FECACA;border-radius:2px;"></div>
+        <div style="font-size:12px;color:#888;margin-left:4px;">8 · 16 · 24 · 32px</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     RESULTS
+═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Итоги</div>
+  <h2 class="section-title">Что сделано</h2>
+
+  <div class="result-wrap">
+    <div class="result-item">
+      <div class="result-num">1<span> экран</span></div>
+      <div class="result-title">Hi-fi макет дашборда «План года» в Figma</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">14<span>+</span></div>
+      <div class="result-title">Компонентов с вариантами в системе</div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">3<span> слоя</span></div>
+      <div class="result-title">Цвета · Текстовые стили · Компоненты</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<div class="case-footer">
+  <div>
+    <div class="footer-name">Мария Савельева</div>
+    <div class="footer-role">UI/UX Designer</div>
+  </div>
+  <div class="footer-tags">
+    <div class="footer-tag">UI/UX</div>
+    <div class="footer-tag">SaaS</div>
+    <div class="footer-tag">Dashboard</div>
+    <div class="footer-tag">Figma</div>
+    <div class="footer-tag">2025</div>
+  </div>
+</div>
+
+</body>
+</html>
